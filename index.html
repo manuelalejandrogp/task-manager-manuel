@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <h1>Task Manager</h1>
+
+        <!-- Aquí muestro cuántas tareas van completadas -->
+
+         <p id="contador">
+            <span id="completadas">0</span> de <span id="total">0</span> tareas completadas
+         </p>
+
+         <!-- Aquí el usuario escribe y agrega sus tareas -->
+
+         <div id="formulario">
+
+            <input type="text" id="inputTarea" placeholder="Escribe una tarea">
+            
+            <select id="selectCategoria" onchange="mostrarOtraCategoria()">
+                <option value="trabajo">⚙️ Trabajo</option>
+                <option value="estudio">✏️ Estudio</option>
+                <option value="personal">🙋 Personal</option>
+                <option value="urgente">⚠️ Urgente</option>
+                <option value="otra">🎯Otra</option>
+            </select>
+
+            <input type="text" id="otraCategoria" placeholder="Escribe tu categoría" style="display:none">
+
+            <button onclick="agregarTarea()">Agregar</button>
+
+            <span id="mensajeError"></span>
+
+        </div>
+
+        <!-- Aquí aparecen las tareas que agrego -->
+         
+        <ul id="listaTareas"></ul>
+
+    </div>
+
+    <script src="app.js"></script>    
+</body>
+</html>
